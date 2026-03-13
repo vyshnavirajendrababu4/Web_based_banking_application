@@ -1,0 +1,41 @@
+﻿@model Login
+@{
+    ViewData["Title"] = "Login";
+}
+
+<div class="container mt-5">
+    <h1 class="display-4">Welcome to MCBA Bank</h1>
+    <p class="lead">Your trusted partner for savings, loans, and online banking services.</p>
+    <hr />
+
+    <div class="row">
+        <div class="col-md-5">
+            <h3>Login</h3>
+            <form asp-action="Index" method="post">
+                <div class="form-group mb-3">
+                    <label asp-for="LoginID"></label><span class="text-danger"> *</span>
+                    <input asp-for="LoginID" class="form-control" />
+                    <span class="text-danger">@Html.ValidationMessage("LoginID")</span>
+                </div>
+
+                <div class="form-group mb-3">
+                    <label for="Password">Password</label><span class="text-danger"> *</span>
+                    <input id="Password" name="Password" type="password" class="form-control" />
+                    <span class="text-danger">@Html.ValidationMessage("Password")</span>
+                </div>
+
+                <button type="submit" class="btn btn-primary">Login</button>
+
+                <div class="mt-2 text-danger">
+                    @Html.ValidationMessage("LoginFailed")
+                </div>
+            </form>
+        </div>
+
+        <div class="col-md-7">
+            <h3>About Our Bank</h3>
+            <p>MCBA Bank provides secure online banking, fast transfers, and convenient services.</p>
+            <p>Login to view your accounts and manage transactions.</p>
+        </div>
+    </div>
+</div>

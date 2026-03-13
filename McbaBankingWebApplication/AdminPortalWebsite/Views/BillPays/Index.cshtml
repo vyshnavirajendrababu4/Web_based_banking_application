@@ -1,0 +1,55 @@
+﻿@model IEnumerable<BillPayDto>
+@{
+    ViewData["Title"] = "Bill Payments";
+}
+<h2>Bill Payments</h2>
+
+<div class="table-responsive">
+    <table class="table">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Account</th>
+                <th>Payee</th>
+                <th>Amount</th>
+                <th class="text-nowrap">When (UTC)</th>
+                <th>Period</th>
+                <th>Status</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var b in Model)
+            {
+                <tr>
+                    <td>@b.BillPayID</td>
+                    <td>@b.AccountNumber</td>
+                    <td>@b.PayeeID</td>
+                    <td>@b.Amount.ToString("C")</td>
+                    <td class="text-nowrap">@b.ScheduleTimeUtc.ToString("g")</td>
+                    <td>@b.Period</td>
+                    <td>@b.Status</td>
+                    <td class="text-nowrap">
+                        @if (b.Status == "Succeeded" && b.Period == "OneOff")
+                        {
+                        }
+                        else if (b.Status != "Blocked")
+                        {
+                            <form asp-action="Block" method="post" class="d-inline">
+                                <input type="hidden" name="id" value="@b.BillPayID" />
+                                <button class="btn btn-sm btn-danger">Block</button>
+                            </form>
+                        }
+                        else
+                        {
+                            <form asp-action="Unblock" method="post" class="d-inline">
+                                <input type="hidden" name="id" value="@b.BillPayID" />
+                                <button class="btn btn-sm btn-success">Unblock</button>
+                            </form>
+                        }
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

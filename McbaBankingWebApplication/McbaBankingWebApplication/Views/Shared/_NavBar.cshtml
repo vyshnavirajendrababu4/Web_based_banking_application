@@ -1,0 +1,28 @@
+﻿@{
+    var isLoggedIn = Context.Session.GetInt32(nameof(Customer.CustomerID)).HasValue;
+}
+
+@if (isLoggedIn)
+{
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="/Login/Dashboard">MCBA Bank</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item"><a class="nav-link" asp-controller="Deposit" asp-action="Deposit">Deposit</a></li>
+                    <li class="nav-item"><a class="nav-link" asp-controller="Withdraw" asp-action="Withdraw">Withdraw</a></li>
+                    <li class="nav-item"><a class="nav-link" asp-controller="Transfer" asp-action="Transfer">Transfer</a></li>
+                    <li class="nav-item"><a class="nav-link" asp-controller="Statement" asp-action="Index">My Statements</a></li>
+                    <li class="nav-item"><a class="nav-link" asp-controller="BillPay" asp-action="BillPay">BillPay</a></li>
+                    <li class="nav-item"><a class="nav-link" asp-controller="Profile" asp-action="Index">My Profile</a></li>
+                </ul>
+                <span class="navbar-text">
+                    <a asp-controller="Login" asp-action="Logout" class="btn btn-outline-light">Logout</a>
+                </span>
+            </div>
+        </div>
+    </nav>
+}

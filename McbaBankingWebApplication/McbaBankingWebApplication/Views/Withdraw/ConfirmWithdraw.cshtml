@@ -1,0 +1,27 @@
+﻿@model WithdrawViewModel
+@{
+    ViewData["Title"] = "Confirm Withdraw";
+}
+@await Html.PartialAsync("_NavBar")
+<h2>Confirm Withdraw</h2>
+<hr />
+
+<dl class="row">
+    <dt class="col-sm-3">Account</dt>
+    <dd class="col-sm-9">@Model.AccountNumber</dd>
+    <dt class="col-sm-3">Amount</dt>
+    <dd class="col-sm-9">@Model.Amount.ToString("C")</dd>
+    <dt class="col-sm-3">Comment</dt>
+    <dd class="col-sm-9">@Model.Comment</dd>
+</dl>
+
+<form method="post" asp-action="Withdraw">
+    @Html.AntiForgeryToken()
+
+    <input type="hidden" name="AccountNumber" value="@Model.AccountNumber" />
+    <input type="hidden" name="Amount" value="@Model.Amount" />
+    <input type="hidden" name="Comment" value="@Model.Comment" />
+
+    <button type="submit" name="step" value="confirm" class="btn btn-success">Confirm</button>
+    <a asp-controller="Login" asp-action="Dashboard" class="btn btn-secondary">Cancel</a>
+</form>

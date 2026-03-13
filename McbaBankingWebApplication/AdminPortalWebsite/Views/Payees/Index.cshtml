@@ -1,0 +1,30 @@
+﻿@model IEnumerable<PayeeDto>
+@{
+    ViewData["Title"] = "Payees";
+}
+<h2>Payees</h2>
+
+<form method="get" class="mb-3">
+    <div class="input-group">
+        <input name="postcode" class="form-control" placeholder="Filter by postcode" value="@(ViewBag.Postcode ?? "")" />
+        <button class="btn btn-primary">Filter</button>
+    </div>
+</form>
+<div class="table-responsive">
+    <table class="table">
+        <thead><tr><th>Name</th><th>City</th><th>State</th><th>Postcode</th><th>Phone</th><th></th></tr></thead>
+        <tbody>
+            @foreach (var p in Model)
+            {
+                <tr>
+                    <td>@p.Name</td>
+                    <td>@p.City</td>
+                    <td>@p.State</td>
+                    <td>@p.Postcode</td>
+                    <td>@p.Phone</td>
+                    <td><a asp-action="Edit" asp-route-id="@p.PayeeID" class="btn btn-sm btn-warning">Edit</a></td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

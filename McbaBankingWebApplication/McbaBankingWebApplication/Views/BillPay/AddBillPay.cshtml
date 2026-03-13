@@ -1,0 +1,50 @@
+﻿@model BillPayCreateViewModel
+@{
+    ViewData["Title"] = "Schedule Bill Payment";
+}
+@await Html.PartialAsync("_NavBar")
+<h2>Schedule Bill Payment</h2>
+<div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+<form asp-action="AddBillPay" method="post">
+    @Html.AntiForgeryToken()
+
+    <div class="mb-3">
+        <label asp-for="AccountNumber" class="form-label"></label>
+        <select asp-for="AccountNumber" asp-items="ViewBag.Accounts" class="form-select"></select>
+        <span asp-validation-for="AccountNumber" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="PayeeID" class="form-label"></label>
+        <select asp-for="PayeeID" asp-items="ViewBag.Payees" class="form-select"></select>
+        <span asp-validation-for="PayeeID" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Amount" class="form-label"></label>
+        <input asp-for="Amount" class="form-control" />
+        <span asp-validation-for="Amount" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="FirstRunLocal" class="form-label"></label>
+        <input asp-for="FirstRunLocal" type="datetime-local" class="form-control" />
+        <span asp-validation-for="FirstRunLocal" class="text-danger"></span>
+        <small class="text-muted">Time is Australia/Melbourne (converted to UTC).</small>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Period" class="form-label"></label>
+        <select asp-for="Period" asp-items="Html.GetEnumSelectList<BillPayPeriod>()" class="form-select"></select>
+        <span asp-validation-for="Period" class="text-danger"></span>
+    </div>
+
+    <button class="btn btn-primary">Create</button>
+    <a asp-controller="Login" asp-action="Dashboard" class="btn btn-secondary">Cancel</a>
+
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

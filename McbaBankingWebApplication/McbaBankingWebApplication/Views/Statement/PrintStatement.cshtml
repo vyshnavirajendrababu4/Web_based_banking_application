@@ -1,0 +1,57 @@
+﻿@model Account
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>TransactionHistory_Account_@Model.AccountNumber</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <style>
+        @@media print {
+            .no-print { display: none; }
+        }
+        body { margin: 30px; }
+        h2 { margin-bottom: 20px; }
+    </style>
+</head>
+<body>
+    <div>
+        <h2>Transaction History - Account @Model.AccountNumber</h2>
+        <p><b>Account Type:</b> @Model.AccountType</p>
+        <p><b>Current Balance:</b> $@Model.Balance.ToString("N2")</p>
+
+        <table class="table table-bordered">
+            <thead class="table-dark">
+                <tr>
+                    <th>Transaction ID</th>
+                    <th>Type</th>
+                    <th>Account No.</th>
+                    <th>Destination No.</th>
+                    <th>Amount</th>
+                    <th>Date & Time</th>
+                    <th>Comment</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var t in Model.Transactions.OrderByDescending(t => t.TransactionTimeUtc))
+                {
+                    <tr>
+                        <td>@t.TransactionID</td>
+                        <td>@t.TransactionType</td>
+                        <td>@t.AccountNumber</td>
+                        <td>@t.DestinationAccountNumber</td>
+                        <td>$@t.Amount.ToString("N2")</td>
+                        <td>@t.DisplayTime</td>
+                        <td>@t.Comment</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+
+        <button class="btn btn-primary no-print" onclick="window.print()">Print Page</button>
+    </div>
+</body>
+</html>

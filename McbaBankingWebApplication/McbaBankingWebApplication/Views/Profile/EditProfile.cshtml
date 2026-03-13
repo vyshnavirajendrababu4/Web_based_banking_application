@@ -1,0 +1,62 @@
+﻿@model Customer
+@{
+    ViewData["Title"] = "Edit Profile";
+}
+@await Html.PartialAsync("_NavBar")
+
+<h2>Edit Profile</h2>
+
+<form asp-action="Edit" method="post">
+    <input type="hidden" asp-for="CustomerID" />
+
+    <div class="form-group mb-2">
+        <label asp-for="Name "></label><span class="text-danger">*</span>
+        <input asp-for="Name" class="form-control" />
+        <span class="text-danger">@Html.ValidationMessage("Name")</span>
+    </div>
+
+    <div class="form-group mb-2">
+        <label asp-for="TFN"></label>
+        <input asp-for="TFN" class="form-control" />
+        <span class="text-danger">@Html.ValidationMessage("TFN")</span>
+
+    </div>
+
+    <div class="form-group mb-2">
+        <label asp-for="Address"></label>
+        <input asp-for="Address" class="form-control" />
+        <span class="text-danger">@Html.ValidationMessage("Address")</span>
+
+    </div>
+
+    <div class="form-group mb-2">
+        <label asp-for="City"></label>
+        <input asp-for="City" class="form-control" />
+        <span class="text-danger">@Html.ValidationMessage("City")</span>
+
+    </div>
+
+    <div class="form-group mb-2">
+        <label asp-for="State"></label>
+        <input asp-for="State" class="form-control" />
+        <span class="text-danger">@Html.ValidationMessage("State")</span>
+
+    </div>
+
+    <div class="form-group mb-2">
+        <label asp-for="Postcode"></label>
+        <input asp-for="Postcode" class="form-control" />
+        <span class="text-danger">@Html.ValidationMessage("Postcode")</span>
+
+    </div>
+
+    <div class="form-group mb-3">
+        <label asp-for="Mobile"></label>
+        <input asp-for="Mobile" class="form-control" />
+        <span class="text-danger">@Html.ValidationMessage("Mobile")</span>
+
+    </div>
+
+    <button type="submit" class="btn btn-success">Save Changes</button>
+    <a asp-action="Index" class="btn btn-secondary">Cancel</a>
+</form>

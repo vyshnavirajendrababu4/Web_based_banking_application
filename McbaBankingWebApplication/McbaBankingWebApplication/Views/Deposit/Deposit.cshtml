@@ -1,0 +1,39 @@
+﻿@model McbaBankingWebApplication.ViewModel.DepositViewModel
+@{
+    ViewData["Title"] = "Deposit";
+}
+@await Html.PartialAsync("_NavBar")
+
+
+<h2>Deposit</h2>
+
+<div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+<form asp-action="Deposit" method="post" novalidate>
+    @Html.AntiForgeryToken()
+
+    <div class="mb-3">
+        <label asp-for="AccountNumber" class="form-label"></label><span class="text-danger"> *</span>
+        <select asp-for="AccountNumber" asp-items="ViewBag.Accounts" class="form-select"></select>
+        <span asp-validation-for="AccountNumber" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Amount" class="form-label"></label><span class="text-danger"> *</span>
+        <input asp-for="Amount" type="number" step="0.01" class="form-control" />
+        <span asp-validation-for="Amount" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Comment" class="form-label"></label>
+        <input asp-for="Comment" class="form-control" maxlength="30" />
+        <span asp-validation-for="Comment" class="text-danger"></span>
+    </div>
+
+    <button type="submit" name="step" value="review" class="btn btn-primary">Review</button>
+    <a asp-controller="Login" asp-action="Dashboard" class="btn btn-secondary">Cancel</a>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

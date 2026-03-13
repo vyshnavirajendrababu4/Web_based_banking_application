@@ -1,0 +1,32 @@
+﻿@model Customer
+@{
+    ViewData["Title"] = "Dashboard";
+}
+
+<!-- Navbar -->
+@await Html.PartialAsync("_NavBar")
+
+<div class="container mt-5">
+    <h2>Hello, @Model.Name!</h2>
+    <h4>Your Accounts:</h4>
+
+    <table class="table table-striped table-bordered">
+        <thead class="table-dark">
+            <tr>
+                <th>Account Number</th>
+                <th>Type</th>
+                <th>Balance</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var account in Model.Accounts)
+            {
+                <tr>
+                    <td>@account.AccountNumber</td>
+                    <td>@account.AccountType</td>
+                    <td>@account.Balance.ToString("C")</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

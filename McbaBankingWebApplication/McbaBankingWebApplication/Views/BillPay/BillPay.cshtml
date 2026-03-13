@@ -1,0 +1,119 @@
+﻿@model IEnumerable<BillPay>
+@{
+    ViewData["Title"] = "Bill Payments";
+    var tz = TimeZoneInfo.FindSystemTimeZoneById("Australia/Melbourne");
+    string ToLocal(DateTime utc) => TimeZoneInfo.ConvertTimeFromUtc(DateTime.SpecifyKind(utc, DateTimeKind.Utc), tz).ToString("g");
+}
+@await Html.PartialAsync("_NavBar")
+<h2>Bill Payments</h2>
+
+@if (TempData["BillPayError"] is string errMsg)
+{
+    <div class="alert alert-danger">@errMsg</div>
+}
+
+<p><a asp-action="AddBillPay" class="btn btn-primary">Schedule a Bill Payment</a></p>
+<div class="table-responsive">
+    <table class="table table-striped table-bordered">
+        <thead class="table-dark">
+            <tr>
+                <th>ID</th>
+                <th>Account</th>
+                <th>Payee</th>
+                <th>Amount</th>
+                <th>Scheduled</th>
+                <th>Period</th>
+                <th>Status</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var b in Model)
+            {
+                <tr>
+                    <td>@b.BillPayID</td>
+                    <td>@b.AccountNumber</td>
+                    <td>@b.Payee?.Name (@b.PayeeID)</td>
+                    <td>@b.Amount.ToString("C")</td>
+                    <td>@ToLocal(b.ScheduleTimeUtc)</td>
+                    <td>@b.Period</td>
+                    <td>
+                        @b.Status
+                        @if (b.Status == PaymentStatus.Failed)
+                        {
+                            <div class="text-danger small">Payment failed. You can Retry or Cancel.</div>
+                        }
+                    </td>
+                    <td>
+                        @* Pause or Resume *@
+                        @if (b.Period == BillPayPeriod.Monthly)
+                        {
+                            @if (b.Status != PaymentStatus.Blocked)
+                            {
+                                if (b.Status == PaymentStatus.Pending)
+                                {
+                                    <form asp-action="Pause" method="post" class="d-inline">
+                                        @Html.AntiForgeryToken()
+                                        <input type="hidden" name="id" value="@b.BillPayID" />
+                                        <button class="btn btn-sm btn-warning">Pause</button>
+                                    </form>
+                                }
+                                else if (b.Status == PaymentStatus.Paused)
+                                {
+                                    <form asp-action="Resume" method="post" class="d-inline">
+                                        @Html.AntiForgeryToken()
+                                        <input type="hidden" name="id" value="@b.BillPayID" />
+                                        <button class="btn btn-sm btn-success">Resume</button>
+                                    </form>
+                                }
+                            }
+                        }
+                        else if (b.Period == BillPayPeriod.OneOff && (b.Status == PaymentStatus.Pending || b.Status == PaymentStatus.Paused) && b.ScheduleTimeUtc > DateTime.UtcNow)
+                        {
+                            @if (b.Status != PaymentStatus.Blocked)
+                            {
+                                if (b.Status == PaymentStatus.Pending)
+                                {
+                                    <form asp-action="Pause" method="post" class="d-inline">
+                                        @Html.AntiForgeryToken()
+                                        <input type="hidden" name="id" value="@b.BillPayID" />
+                                        <button class="btn btn-sm btn-warning">Pause</button>
+                                    </form>
+                                }
+                                else if (b.Status == PaymentStatus.Paused)
+                                {
+                                    <form asp-action="Resume" method="post" class="d-inline">
+                                        @Html.AntiForgeryToken()
+                                        <input type="hidden" name="id" value="@b.BillPayID" />
+                                        <button class="btn btn-sm btn-success">Resume</button>
+                                    </form>
+                                }
+                            }
+                        }
+
+                        @* Retry failures *@
+                        @if (b.Status == PaymentStatus.Failed)
+                        {
+                            <form asp-action="Retry" method="post" class="d-inline">
+                                @Html.AntiForgeryToken()
+                                <input type="hidden" name="id" value="@b.BillPayID" />
+                                <button class="btn btn-sm btn-primary">Retry</button>
+                            </form>
+                        }
+
+                        @* Cancel Payments *@
+                        @if (b.Period == BillPayPeriod.Monthly || b.Status != PaymentStatus.Succeeded)
+                        {
+                            <form asp-action="Cancel" method="post" class="d-inline">
+                                @Html.AntiForgeryToken()
+                                <input type="hidden" name="id" value="@b.BillPayID" />
+                                <button class="btn btn-sm btn-danger">Cancel</button>
+                            </form>
+                        }
+                    </td>
+
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

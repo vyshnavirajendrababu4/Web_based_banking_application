@@ -1,0 +1,40 @@
+﻿@model WithdrawViewModel
+@{
+    ViewData["Title"] = "Withdraw";
+}
+@await Html.PartialAsync("_NavBar")
+<h2>Withdraw</h2>
+
+<div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+<form asp-action="Withdraw" method="post">
+    @Html.AntiForgeryToken()
+
+    <div class="mb-3">
+        <label asp-for="AccountNumber" class="form-label"></label>
+        <select asp-for="AccountNumber" asp-items="ViewBag.Accounts" class="form-select"></select>
+        <span asp-validation-for="AccountNumber" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Amount" class="form-label"></label>
+        <input asp-for="Amount" class="form-control" />
+        <span asp-validation-for="Amount" class="text-danger"></span>
+        <small class="text-muted">
+            First 2 withdraw/transfer transactions per account are free. After that, ATM Withdraw fee = $0.01.
+        </small>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Comment" class="form-label"></label>
+        <input asp-for="Comment" class="form-control" maxlength="30" />
+        <span asp-validation-for="Comment" class="text-danger"></span>
+    </div>
+
+    <button type="submit" name="step" value="review" class="btn btn-primary">Review</button>
+    <a asp-controller="Login" asp-action="Dashboard" class="btn btn-secondary">Cancel</a>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

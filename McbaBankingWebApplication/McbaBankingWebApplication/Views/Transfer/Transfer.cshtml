@@ -1,0 +1,47 @@
+﻿@model TransferViewModel
+@{
+    ViewData["Title"] = "Transfer";
+}
+@await Html.PartialAsync("_NavBar")
+<h2>Transfer</h2>
+
+<div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+<form asp-action="Transfer" method="post">
+    @Html.AntiForgeryToken()
+
+    <div class="row">
+        <div class="col-md-6 mb-3">
+            <label asp-for="FromAccountNumber" class="form-label"></label>
+            <select asp-for="FromAccountNumber" asp-items="ViewBag.FromAccounts" class="form-select"></select>
+            <span asp-validation-for="FromAccountNumber" class="text-danger"></span>
+        </div>
+        <div class="col-md-6 mb-3">
+            <label asp-for="ToAccountNumber" class="form-label"></label>
+            <select asp-for="ToAccountNumber" asp-items="ViewBag.ToAccounts" class="form-select"></select>
+            <span asp-validation-for="ToAccountNumber" class="text-danger"></span>
+        </div>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Amount" class="form-label"></label>
+        <input asp-for="Amount" class="form-control" />
+        <span asp-validation-for="Amount" class="text-danger"></span>
+        <small class="text-muted">
+            First 2 withdraw/transfer transactions per account are free. After that, Transfer fee = $0.05 (source account).
+        </small>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Comment" class="form-label"></label>
+        <input asp-for="Comment" class="form-control" maxlength="30" />
+        <span asp-validation-for="Comment" class="text-danger"></span>
+    </div>
+
+    <button type="submit" name="step" value="review" class="btn btn-primary">Review</button>
+    <a asp-controller="Login" asp-action="Dashboard" class="btn btn-secondary">Cancel</a>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
